@@ -1,0 +1,7 @@
+config/.env
+venv/
+__pycache__/
+*.pyc
+data/
+*.log
+docs/resultados/*.csv
