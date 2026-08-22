@@ -5,3 +5,4 @@ __pycache__/
 data/
 *.log
 docs/resultados/*.csv
+docker/kafka-data/
