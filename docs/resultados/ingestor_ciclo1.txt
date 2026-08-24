@@ -1,0 +1,5 @@
+19:07:30 [INFO] Modo offline: leyendo urlhaus_snapshot.csv
+19:07:30 [INFO] Registros parseados del feed: 16338
+19:07:30 [INFO] Hosts únicos agregados: 5323
+%3|1787512051.085|FAIL|ioc-ingestor#producer-1| [thrd:localhost:9092/1]: localhost:9092/1: Connect to ipv6#[::1]:9092 failed: Connection refused (after 3ms in state CONNECT)
+19:07:31 [INFO] Ciclo completado en 1.24 s | nuevos=0 actualizados=995 sin_cambios=4328 retirados=0 errores=0

@@ -1,0 +1,18 @@
+16:39:32 [INFO] Semilla aleatoria: 42
+16:39:32 [INFO] Cargando indicadores desde el topic 'iocs'...
+16:39:32 [INFO] Estado cargado: 5323 hosts (4874 IP, 449 dominio) en 0.288 s
+16:39:32 [INFO] Generando 6000 EPS durante 20 s (maliciosos: 3.0 %)...
+16:39:52 [INFO] === Resultado de la simulación ===
+16:39:52 [INFO] Semilla:              42
+16:39:52 [INFO] Eventos generados:    119946
+16:39:52 [INFO] Duración real:        20.02 s
+16:39:52 [INFO] Tasa efectiva:        5992.5 EPS (objetivo: 6000)
+16:39:52 [INFO] Benignos:             116306
+16:39:52 [INFO] Maliciosos L1 (IP):   1452
+16:39:52 [INFO] Maliciosos L2 (host): 1094
+16:39:52 [INFO] Maliciosos L3 (URL):  1094
+16:39:52 [INFO] Total maliciosos:     3640 (3.03 %)
+16:39:52 [INFO] Errores de entrega:   0
+16:39:52 [INFO] Tiempo de generación:  20.01 s (5993.4 EPS)
+16:39:52 [INFO] Tiempo de drenaje:     0.00 s
+

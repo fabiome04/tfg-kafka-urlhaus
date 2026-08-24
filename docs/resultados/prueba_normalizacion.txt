@@ -1,0 +1,7 @@
+http://EVIL.com:8080/x.exe                 -> HostNormalizado(host='evil.com', es_ip=False, dominio_registrado='evil.com')
+user:pass@evil.com                         -> HostNormalizado(host='evil.com', es_ip=False, dominio_registrado='evil.com')
+http://185.220.101.5/bin.sh                -> HostNormalizado(host='185.220.101.5', es_ip=True, dominio_registrado=None)
+a.b.evil.co.uk                             -> HostNormalizado(host='a.b.evil.co.uk', es_ip=False, dominio_registrado='evil.co.uk')
+evil.com.                                  -> HostNormalizado(host='evil.com', es_ip=False, dominio_registrado='evil.com')
+http://[2001:db8::1]/p                     -> HostNormalizado(host='2001:db8::1', es_ip=True, dominio_registrado=None)
+http://xn--n3h.com/                        -> HostNormalizado(host='xn--n3h.com', es_ip=False, dominio_registrado='xn--n3h.com')
