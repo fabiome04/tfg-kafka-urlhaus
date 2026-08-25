@@ -1,0 +1,41 @@
+{
+  "eventos": 14997,
+  "alertas": 1350,
+  "sin_coincidencia": 13647,
+  "malformados": 0,
+  "L1": 176,
+  "L2": 1044,
+  "L3": 130,
+  "host_exacto": 422,
+  "dominio_registrable": 622,
+  "url_exacta": 130,
+  "ip_destino": 176,
+  "CRITICA": 741,
+  "ALTA": 397,
+  "MEDIA": 212,
+  "BAJA": 0,
+  "segundos": 75.70859750799991,
+  "eps": 198.08846674798474,
+  "errores_entrega": 0,
+  "actualizaciones_ioc": 0,
+  "latencia_correlacion_us": {
+    "n": 1350,
+    "min": 4,
+    "p50": 12,
+    "p90": 123,
+    "p95": 198,
+    "p99": 503,
+    "max": 1596,
+    "media": 44.0
+  },
+  "latencia_e2e_us": {
+    "n": 1350,
+    "min": 6828,
+    "p50": 112402,
+    "p90": 196835,
+    "p95": 206286,
+    "p99": 735532,
+    "max": 1112059,
+    "media": 124655.8
+  }
+}

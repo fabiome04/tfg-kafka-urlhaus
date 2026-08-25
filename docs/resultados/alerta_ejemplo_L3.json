@@ -1,0 +1,39 @@
+{
+    "alert_id": "a-000014741",
+    "event_id": "e-000014741",
+    "ts_event": 1787669798754029390,
+    "ts_ingesta": 1787669798824426335,
+    "ts_alerta": 1787669798824506140,
+    "latencia_correlacion_us": 79,
+    "latencia_transporte_us": 70396,
+    "latencia_e2e_us": 70476,
+    "nivel": "L3",
+    "criterio": "url_exacta",
+    "severidad": 80,
+    "clasificacion": "CRITICA",
+    "source": "ids",
+    "src_ip": "10.20.39.193",
+    "dst_ip": "222.142.73.193",
+    "dst_port": 80,
+    "host": "222.142.73.193",
+    "url": "http://222.142.73.193:41053/bin.sh",
+    "action": "ALLOW",
+    "bytes_in": 870946,
+    "ioc": {
+        "host": "222.142.73.193",
+        "es_ip": true,
+        "dominio_registrado": null,
+        "total_urls": 2,
+        "urls_activas": 0,
+        "etiquetas": [
+            "mirai"
+        ],
+        "referencia": "https://urlhaus.abuse.ch/url/3906879/",
+        "fuente": "urlhaus"
+    },
+    "ground_truth": {
+        "malicioso": true,
+        "nivel_esperado": "L3",
+        "ioc_host": "222.142.73.193"
+    }
+}

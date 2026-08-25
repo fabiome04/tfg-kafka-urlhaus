@@ -1,0 +1,45 @@
+{
+    "alert_id": "a-000000020",
+    "event_id": "e-000000020",
+    "ts_event": 1787661267716186615,
+    "ts_ingesta": 1787661268828208110,
+    "ts_alerta": 1787661268828246201,
+    "latencia_correlacion_us": 38,
+    "latencia_e2e_us": 1112059,
+    "nivel": "L2",
+    "criterio": "dominio_registrable",
+    "severidad": 65,
+    "clasificacion": "ALTA",
+    "source": "ids",
+    "src_ip": "10.20.3.151",
+    "dst_ip": "69.77.97.11",
+    "dst_port": 443,
+    "host": "dropbox.com",
+    "url": "https://dropbox.com/favicon.ico",
+    "action": "ALLOW",
+    "bytes_in": 371148,
+    "ioc": {
+        "host": "www.dropbox.com",
+        "es_ip": false,
+        "dominio_registrado": "dropbox.com",
+        "total_urls": 8,
+        "urls_activas": 0,
+        "etiquetas": [
+            "CoinMiner",
+            "Dropbox",
+            "Electron",
+            "babki",
+            "connectwise",
+            "dropped-by-Stealc",
+            "exe",
+            "rmm"
+        ],
+        "referencia": "https://urlhaus.abuse.ch/url/3903471/",
+        "fuente": "urlhaus"
+    },
+    "ground_truth": {
+        "malicioso": false,
+        "nivel_esperado": null,
+        "ioc_host": null
+    }
+}

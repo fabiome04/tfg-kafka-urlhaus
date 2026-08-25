@@ -22,8 +22,8 @@ from __future__ import annotations
 import ipaddress
 from dataclasses import dataclass
 from urllib.parse import urlsplit
-
 import tldextract
+from functools import lru_cache
 
 # suffix_list_urls=() fuerza el uso de la lista de sufijos incluida en el
 # paquete, sin descargas en tiempo de ejecución. Garantiza reproducibilidad
@@ -47,6 +47,7 @@ class HostNormalizado:
         }
 
 
+@lru_cache(maxsize=50_000)
 def normalizar_host(valor: str | None) -> HostNormalizado | None:
     """
     Normaliza una URL o un host y devuelve su forma canónica.
@@ -106,6 +107,7 @@ def host_de_url(url: str | None) -> str | None:
     return resultado.host if resultado else None
 
 
+@lru_cache(maxsize=50_000)
 def normalizar_url(url: str | None) -> str | None:
     """
     Normaliza una URL completa para la comparación de nivel 3 (coincidencia

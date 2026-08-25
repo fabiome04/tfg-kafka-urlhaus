@@ -107,9 +107,35 @@ class GeneradorRed:
         # Equipos internos: red privada 10.20.0.0/16
         self.equipos = [
             f"10.20.{self.rnd.randint(0, 40)}.{self.rnd.randint(2, 254)}"
-            for _ in range(num_equipos)
+            for _ in range(num_equipos)       
         ]
+        self.dominios_benignos = self._filtrar_dominios(DOMINIOS_BENIGNOS)
         self.ips_benignas = self._generar_ips_benignas(400)
+
+    
+    def _filtrar_dominios(self, candidatos: list[str]) -> list[str]:
+        """
+        Descarta los dominios que figuren en el estado de indicadores.
+
+        Servicios legítimos de alojamiento y distribución de código aparecen
+        con frecuencia en las fuentes de inteligencia, por ser empleados como
+        infraestructura de distribución de malware. Emplearlos como tráfico
+        benigno invalidaría el ground truth.
+        """
+        from src.common.normalize import normalizar_host
+        limpios, descartados = [], []
+        for d in candidatos:
+            n = normalizar_host(d)
+            if n is None:
+                continue
+            colision = self.estado.por_host.get(n.host) or (
+                self.estado.por_dominio.get(n.dominio_registrado)
+                if n.dominio_registrado else None)
+            (descartados if colision else limpios).append(d)
+        if descartados:
+            log.warning("Dominios descartados por figurar como IOC: %s",
+                        ", ".join(descartados))
+        return limpios
 
     def _generar_ips_benignas(self, cantidad: int) -> list[str]:
         """
@@ -193,7 +219,8 @@ class FabricaEventos:
 
     def benigno_ids(self) -> dict:
         ev = self._base("ids")
-        host = self.rnd.choice(DOMINIOS_BENIGNOS)
+        # CAMBIAR ESTA LÍNEA:
+        host = self.rnd.choice(self.red.dominios_benignos)  # <-- Antes decía DOMINIOS_BENIGNOS
         ruta = self.rnd.choice(RUTAS_BENIGNAS)
         ev.update({
             "dst_ip": self.rnd.choice(self.red.ips_benignas),

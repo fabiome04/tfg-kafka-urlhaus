@@ -1,3 +1,8 @@
-Command 'python' not found, did you mean:
-  command 'python3' from deb python3
-  command 'python' from deb python-is-python3
+%3|1787512411.155|FAIL|rdkafka#consumer-1| [thrd:GroupCoordinator]: GroupCoordinator: localhost:9092: Connect to ipv6#[::1]:9092 failed: Connection refused (after 1ms in state CONNECT)
+Rehidratando estado desde 'iocs' (offset final: 6326)...
+  Mensajes leídos:      6326
+  Tombstones aplicados: 1
+  Hosts en el estado:   5323
+  Tiempo de arranque:   0.05 s
+
+# Perfil del conjunto de indicadores de compromiso
