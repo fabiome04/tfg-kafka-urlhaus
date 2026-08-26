@@ -1,0 +1,35 @@
+16:55:07 [INFO] Cargando estado de indicadores...
+16:55:07 [INFO] Estado cargado: 5437 indicadores (5794 mensajes, 207 tombstones) en 0.051 s
+16:55:07 [INFO] Índices: 5437 hosts, 366 dominios, 10387 URLs
+16:55:07 [INFO] Procesando eventos (Ctrl+C para detener)...
+16:55:23 [INFO]       500 eventos |    10 alertas |      31 EPS | estado: 5437 IOCs
+16:55:28 [INFO]     49000 eventos |  1488 alertas |    9657 EPS | estado: 5437 IOCs
+16:55:33 [INFO]     89000 eventos |  2710 alertas |    7993 EPS | estado: 5437 IOCs
+16:55:38 [INFO]    129500 eventos |  3891 alertas |    8009 EPS | estado: 5437 IOCs
+16:55:43 [INFO]    169500 eventos |  5075 alertas |    7979 EPS | estado: 5437 IOCs
+16:55:48 [INFO]    210000 eventos |  6287 alertas |    8009 EPS | estado: 5437 IOCs
+16:56:07 [INFO] Sin eventos durante 15 s: se finaliza.
+16:56:08 [INFO] === Resultado del motor de correlación ===
+16:56:08 [INFO] Eventos procesados:     239998
+16:56:08 [INFO] Duración:               60.32 s
+16:56:08 [INFO] Rendimiento:            3979 EPS
+16:56:08 [INFO] Rendimiento activo:     8239 EPS (29.13 s de tráfico)
+16:56:08 [INFO] Alertas generadas:      7221 (3.01 %)
+16:56:08 [INFO] Sin coincidencia:       232777
+16:56:08 [INFO] Eventos malformados:    0
+16:56:08 [INFO] 
+16:56:08 [INFO] Por nivel de correlación:
+16:56:08 [INFO]   L1 (IP destino):      2958
+16:56:08 [INFO]   L2 (host/dominio):    2115  [exacto: 1460 | dominio: 655]
+16:56:08 [INFO]   L3 (URL exacta):      2148
+16:56:08 [INFO] 
+16:56:08 [INFO] Por severidad: CRITICA=499 ALTA=2150 MEDIA=1911 BAJA=2661
+16:56:08 [INFO] 
+16:56:08 [INFO] Latencia de correlación (µs, n=5765):
+16:56:08 [INFO]   min=4  p50=17  p90=147  p95=203  p99=439  max=2016  media=59.2
+16:56:08 [INFO] Latencia de transporte (µs, n=5765):
+16:56:08 [INFO]   min=6868  p50=40360  p90=62121  p95=65169  p99=69344  max=209505  media=40758.2
+16:56:08 [INFO] Latencia de extremo a extremo (µs, n=5765):
+16:56:08 [INFO]   min=6875  p50=40394  p90=62188  p95=65244  p99=69371  max=209604  media=40817.9
+16:56:08 [INFO] Estadísticas guardadas en docs/resultados/motor_8000eps.json
+

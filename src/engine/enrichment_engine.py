@@ -139,9 +139,14 @@ def calcular_severidad(indicador: dict, nivel: str, evento: dict) -> tuple[int, 
     """
     puntuacion = SEVERIDAD_BASE.get(nivel, 40)
 
+
+  
+
     # Infraestructura con recursos activos: amenaza vigente, no histórica.
     if indicador.get("urls_activas", 0) > 0:
         puntuacion += 20
+    else:
+        puntuacion -= 15
 
     # Volumen entrante elevado: posible descarga efectivamente completada.
     if evento.get("bytes_in", 0) > 100_000:
@@ -169,6 +174,7 @@ def construir_alerta(evento: dict, indicador: dict, nivel: str,
     return {
         "alert_id": f"a-{evento['event_id'][2:]}",
         "event_id": evento["event_id"],
+        "run_id": evento.get("run_id"),
         "ts_event": evento["ts_event"],
         "ts_ingesta": ts_ingesta,
         "ts_alerta": ts_alerta,
@@ -235,6 +241,7 @@ def ejecutar(consumidor: Consumer, productor: Producer,
     }
 
     inicio = time.perf_counter()
+    inicio_muestreo = inicio + args.calentamiento
     fin = inicio + args.duracion if args.duracion else None
     ultimo_informe = inicio
     eventos_previos = 0
@@ -247,6 +254,7 @@ def ejecutar(consumidor: Consumer, productor: Producer,
     log.info("Procesando eventos (Ctrl+C para detener)...")
 
     primer_evento = None
+    
 
     while not _parar:
         ahora = time.perf_counter()
@@ -295,9 +303,11 @@ def ejecutar(consumidor: Consumer, productor: Producer,
             stats[nivel] += 1
             stats[criterio] += 1
             stats[alerta["clasificacion"]] += 1
-            lat_corr.append(alerta["latencia_correlacion_us"])
-            lat_trans.append(alerta["latencia_transporte_us"])
-            lat_e2e.append(alerta["latencia_e2e_us"])
+            if primer_evento is not None and \
+                    time.perf_counter() >= primer_evento + args.calentamiento:
+                lat_corr.append(alerta["latencia_correlacion_us"])
+                lat_trans.append(alerta["latencia_transporte_us"])
+                lat_e2e.append(alerta["latencia_e2e_us"])
 
             try:
                 productor.produce(
@@ -411,6 +421,8 @@ def main() -> None:
                    help="identificador del grupo de consumo")
     p.add_argument("--salida", default=None,
                    help="fichero JSON donde volcar las estadísticas")
+    p.add_argument("--calentamiento", type=float, default=5.0,
+                   help="segundos iniciales cuyas muestras se descartan")
     args = p.parse_args()
 
     signal.signal(signal.SIGINT, _manejar_senal)

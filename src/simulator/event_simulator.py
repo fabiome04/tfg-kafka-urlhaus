@@ -63,9 +63,7 @@ logging.basicConfig(
 )
 log = logging.getLogger("simulador")
 
-# Destinos legítimos para el tráfico benigno. Se emplea un conjunto fijo y
-# reconocible en lugar de cadenas aleatorias, de modo que la inspección
-# manual de los eventos resulte interpretable.
+# Destinos legítimos para el tráfico benigno.
 DOMINIOS_BENIGNOS = [
     "google.com", "www.google.com", "github.com", "raw.githubusercontent.com",
     "wikipedia.org", "es.wikipedia.org", "microsoft.com", "update.microsoft.com",
@@ -86,6 +84,7 @@ RUTAS_BENIGNAS = [
 PUERTOS_WEB = [80, 443, 443, 443, 8080, 8443]
 
 _parar = False
+RUN_ID = ""  # Se asigna dinámicamente en main()
 
 
 def _manejar_senal(signum, frame):
@@ -107,21 +106,13 @@ class GeneradorRed:
         # Equipos internos: red privada 10.20.0.0/16
         self.equipos = [
             f"10.20.{self.rnd.randint(0, 40)}.{self.rnd.randint(2, 254)}"
-            for _ in range(num_equipos)       
+            for _ in range(num_equipos)
         ]
         self.dominios_benignos = self._filtrar_dominios(DOMINIOS_BENIGNOS)
         self.ips_benignas = self._generar_ips_benignas(400)
 
-    
     def _filtrar_dominios(self, candidatos: list[str]) -> list[str]:
-        """
-        Descarta los dominios que figuren en el estado de indicadores.
-
-        Servicios legítimos de alojamiento y distribución de código aparecen
-        con frecuencia en las fuentes de inteligencia, por ser empleados como
-        infraestructura de distribución de malware. Emplearlos como tráfico
-        benigno invalidaría el ground truth.
-        """
+        """Descarta los dominios que figuren en el estado de indicadores."""
         from src.common.normalize import normalizar_host
         limpios, descartados = [], []
         for d in candidatos:
@@ -138,14 +129,7 @@ class GeneradorRed:
         return limpios
 
     def _generar_ips_benignas(self, cantidad: int) -> list[str]:
-        """
-        Genera direcciones públicas que NO figuran entre los indicadores.
-
-        La comprobación es imprescindible: si una IP benigna coincidiese por
-        azar con un indicador, el evento se marcaría como legítimo en el
-        ground truth pero produciría una alerta, contabilizándose como falso
-        positivo cuando en realidad sería una detección correcta.
-        """
+        """Genera direcciones públicas que NO figuran entre los indicadores."""
         resultado: list[str] = []
         intentos = 0
         while len(resultado) < cantidad and intentos < cantidad * 50:
@@ -189,11 +173,12 @@ class FabricaEventos:
 
     def _siguiente_id(self) -> str:
         self.contador += 1
-        return f"e-{self.contador:09d}"
+        return f"e-{RUN_ID}-{self.contador:07d}"
 
     def _base(self, origen: str) -> dict:
         return {
             "event_id": self._siguiente_id(),
+            "run_id": RUN_ID,
             "ts_event": time.time_ns(),
             "source": origen,
             "src_ip": self.red.equipo(),
@@ -219,8 +204,7 @@ class FabricaEventos:
 
     def benigno_ids(self) -> dict:
         ev = self._base("ids")
-        # CAMBIAR ESTA LÍNEA:
-        host = self.rnd.choice(self.red.dominios_benignos)  # <-- Antes decía DOMINIOS_BENIGNOS
+        host = self.rnd.choice(self.red.dominios_benignos)
         ruta = self.rnd.choice(RUTAS_BENIGNAS)
         ev.update({
             "dst_ip": self.rnd.choice(self.red.ips_benignas),
@@ -254,14 +238,7 @@ class FabricaEventos:
         return ev
 
     def malicioso_l2(self) -> dict:
-        """
-        IDS hacia un host catalogado por nombre.
-
-        En una fracción de los casos se antepone un subdominio no catalogado,
-        de modo que la coincidencia solo pueda producirse por dominio
-        registrable y no por host exacto. Así se ejercitan ambas variantes
-        del nivel 2.
-        """
+        """IDS hacia un host catalogado por nombre."""
         ioc = self.rnd.choice(self.iocs_dominio)
         host = ioc["host"]
         dominio = ioc.get("dominio_registrado")
@@ -336,24 +313,13 @@ def _generar_uno(fabrica: FabricaEventos, args, rnd, stats) -> dict:
 
 
 def simular(productor: Producer, fabrica: FabricaEventos, args) -> dict:
-    """
-    Genera eventos al ritmo solicitado durante la duración indicada.
-
-    El control de ritmo se basa en un objetivo acumulado: en cada iteración se
-    calcula cuántos eventos deberían haberse emitido desde el inicio según la
-    tasa objetivo, y se emite la diferencia respecto a los ya emitidos. Este
-    esquema es autocorrector y evita el error de cuantización que introduce
-    un número entero fijo de eventos por ventana temporal, el cual limitaría
-    las tasas alcanzables a múltiplos del inverso de la ventana.
-    """
+    """Genera eventos al ritmo solicitado durante la duración indicada."""
     rnd = fabrica.rnd
     ventana = 0.005
     stats = {"total": 0, "L1": 0, "L2": 0, "L3": 0, "benignos": 0}
 
     inicio = time.perf_counter()
     fin = inicio + args.duration
-    # Límite de ráfaga: impide que una pausa puntual del sistema se compense
-    # con una avalancha que distorsionaría la medición de latencia.
     max_rafaga = max(1, int(args.eps * 0.1))
 
     while not _parar:
@@ -424,6 +390,10 @@ def main() -> None:
                    help="no publica en Kafka; muestra una muestra de eventos")
     args = p.parse_args()
 
+    global RUN_ID
+    RUN_ID = time.strftime("%m%d%H%M%S")
+    log.info("Identificador de ejecución: %s", RUN_ID)
+
     signal.signal(signal.SIGINT, _manejar_senal)
     signal.signal(signal.SIGTERM, _manejar_senal)
 
@@ -443,9 +413,9 @@ def main() -> None:
     productor = Producer({
         "bootstrap.servers": config.KAFKA_BOOTSTRAP,
         "client.id": "event-simulator",
-        "linger.ms": 2,          # lote mínimo: prioriza latencia sobre eficiencia
+        "linger.ms": 2,
         "batch.size": 32768,
-        "acks": 1,               # confirmación solo del líder: máximo rendimiento
+        "acks": 1,
         "queue.buffering.max.messages": 500000,
         "compression.type": "lz4",
     })
@@ -456,6 +426,7 @@ def main() -> None:
 
     print()
     log.info("=== Resultado de la simulación ===")
+    log.info("Identificador de ejecución: %s", RUN_ID)
     log.info("Semilla:              %d", semilla)
     log.info("Eventos generados:    %d", stats["total"])
     log.info("Duración real:        %.2f s", stats["segundos"])

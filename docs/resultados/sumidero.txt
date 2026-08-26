@@ -1,0 +1,65 @@
+15:21:44 [INFO] Persistiendo en /home/vboxuser/tfg-kafka-urlhaus/data/alertas.db (Ctrl+C para detener)
+15:21:44 [INFO] Mostrando alertas con severidad >= 75
+15:25:58 [INFO] Sin alertas durante 20 s: se finaliza.
+15:25:58 [INFO] Alertas persistidas: 462 (mostradas por consola: 30)
+15:25:58 [INFO] Total acumulado en la base de datos: 924
+[CRITICA ] 100  L3/url_exacta           10.20.38.52     -> https://pic.li/images/MSI_PRO_Last.jpeg
+           IOC: pic.li  (1 activas)  [RemcosRAT, rat]
+[CRITICA ]  85  L2/host_exacto          10.20.1.30      -> http://www.hqsblog.com/load.php
+           IOC: www.hqsblog.com  (1 activas)  [RemcosRAT, rat, xworm]
+[CRITICA ] 100  L3/url_exacta           10.20.35.52     -> http://42.54.15.53:45156/i
+           IOC: 42.54.15.53  (1 activas)  [sin etiquetas]
+[CRITICA ] 100  L3/url_exacta           10.20.34.194    -> http://86.54.25.213/d/unix49211821
+           IOC: 86.54.25.213  (1 activas)  [DRASTOK, fakegame, macOS]
+[CRITICA ]  85  L2/host_exacto          10.20.0.155     -> http://yakult-hk.com/a.exe
+           IOC: yakult-hk.com  (1 activas)  [sin etiquetas]
+[CRITICA ] 100  L3/url_exacta           10.20.17.74     -> http://176.106.241.72:39541/bin.sh
+           IOC: 176.106.241.72  (2 activas)  [Mozi]
+[CRITICA ] 100  L3/url_exacta           10.20.16.43     -> http://47.84.190.146:9593/linux
+           IOC: 47.84.190.146  (1 activas)  [sin etiquetas]
+[CRITICA ] 100  L3/url_exacta           10.20.23.226    -> http://221.15.12.147:49632/i
+           IOC: 221.15.12.147  (1 activas)  [sin etiquetas]
+[CRITICA ]  85  L2/dominio_registrable  10.20.0.155     -> http://files.cheatclients.com/a.exe
+           IOC: cheatclients.com  (4 activas)  [SilentNet, jar]
+[CRITICA ]  85  L2/dominio_registrable  10.20.35.171    -> http://files.tattinamecheap.com/a.exe
+           IOC: tattinamecheap.com  (1 activas)  [ACRStealer, RemusStealer, exe]
+[CRITICA ] 100  L3/url_exacta           10.20.13.239    -> http://112.74.47.172:6407/linux
+           IOC: 112.74.47.172  (1 activas)  [honeypot, shardlure]
+[CRITICA ]  85  L2/host_exacto          10.20.0.176     -> http://reservphotoinstaynow.shop/a.exe
+           IOC: reservphotoinstaynow.shop  (1 activas)  [ua-ps]
+[CRITICA ]  85  L2/host_exacto          10.20.11.73     -> http://sh.classera.com/update.bin
+           IOC: sh.classera.com  (1 activas)  [censys, hta, redir-302]
+[CRITICA ]  85  L2/dominio_registrable  10.20.6.26      -> http://a1.edgeone.dev/load.php
+           IOC: profitable-pink-0y9btnew-dpk6vqe6eheo.edgeone.dev  (1 activas)  [sin etiquetas]
+[CRITICA ]  85  L2/host_exacto          10.20.17.64     -> http://deliverymailreport.co.za/a.exe
+           IOC: deliverymailreport.co.za  (6 activas)  [RemcosRAT, rat]
+[CRITICA ]  85  L2/host_exacto          10.20.27.107    -> http://yakult-hk.com/load.php
+           IOC: yakult-hk.com  (1 activas)  [sin etiquetas]
+[CRITICA ] 100  L3/url_exacta           10.20.19.104    -> http://217.60.36.94/test/t.php
+           IOC: 217.60.36.94  (1 activas)  [MoonPeak, xenorat]
+[ALTA    ]  75  L2/dominio_registrable  10.20.17.238    -> http://cdn.munihuacho.gob.pe/update.bin
+           IOC: munihuacho.gob.pe  (1 activas)  [AgentTesla, opendir, stego]
+[CRITICA ]  85  L2/dominio_registrable  10.20.34.194    -> http://files.funneldiy.com/update.bin
+           IOC: funneldiy.com  (1 activas)  [29033904bdc36ecf8e04cf3549a2e264, dropped-by-remus]
+[CRITICA ] 100  L3/url_exacta           10.20.2.215     -> http://106.54.223.106/phpmyadmin/setup/lib/888.sh
+           IOC: 106.54.223.106  (1 activas)  [CoinMiner]
+[CRITICA ]  85  L2/host_exacto          10.20.14.18     -> http://centrodolce.screenconnect.com/load.php
+           IOC: centrodolce.screenconnect.com  (1 activas)  [connectwise, msi, rmm]
+[CRITICA ] 100  L3/url_exacta           10.20.36.27     -> https://quick-load.vercel.app/api/settings/bootstrap
+           IOC: quick-load.vercel.app  (6 activas)  [Dropper, contagious-interview, curl-bash]
+[CRITICA ]  85  L2/dominio_registrable  10.20.3.25      -> http://a1.sxetnavelelaio.com/a.exe
+           IOC: sxetnavelelaio.com  (1 activas)  [sin etiquetas]
+[CRITICA ]  85  L2/host_exacto          10.20.33.42     -> http://tattinamecheap.com/update.bin
+           IOC: tattinamecheap.com  (1 activas)  [ACRStealer, RemusStealer, exe]
+[CRITICA ]  85  L2/host_exacto          10.20.0.87      -> http://reservphotoinstaynow.shop/load.php
+           IOC: reservphotoinstaynow.shop  (1 activas)  [ua-ps]
+[CRITICA ]  85  L2/dominio_registrable  10.20.15.96     -> http://files.munihuacho.gob.pe/load.php
+           IOC: munihuacho.gob.pe  (1 activas)  [AgentTesla, opendir, stego]
+[CRITICA ]  85  L2/host_exacto          10.20.6.26      -> http://pub-45a83f302a1943ed8d62418c2af947ef.r2.dev/a.exe
+           IOC: pub-45a83f302a1943ed8d62418c2af947ef.r2.dev  (1 activas)  [AgentTesla, xworm]
+[CRITICA ] 100  L3/url_exacta           10.20.2.9       -> http://nossl.segfault.net/ssh-it-deploy.sh
+           IOC: nossl.segfault.net  (1 activas)  [sin etiquetas]
+[CRITICA ]  85  L2/host_exacto          10.20.34.195    -> http://wer-ldr.duckdns.org/a.exe
+           IOC: wer-ldr.duckdns.org  (16 activas)  [mirai, opendir]
+[CRITICA ] 100  L3/url_exacta           10.20.40.30     -> http://39.74.97.181:45160/i
+           IOC: 39.74.97.181  (2 activas)  [32-bit, Mozi, elf]
