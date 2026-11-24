@@ -1,7 +1,18 @@
-http://EVIL.com:8080/x.exe                 -> HostNormalizado(host='evil.com', es_ip=False, dominio_registrado='evil.com')
-user:pass@evil.com                         -> HostNormalizado(host='evil.com', es_ip=False, dominio_registrado='evil.com')
-http://185.220.101.5/bin.sh                -> HostNormalizado(host='185.220.101.5', es_ip=True, dominio_registrado=None)
-a.b.evil.co.uk                             -> HostNormalizado(host='a.b.evil.co.uk', es_ip=False, dominio_registrado='evil.co.uk')
-evil.com.                                  -> HostNormalizado(host='evil.com', es_ip=False, dominio_registrado='evil.com')
-http://[2001:db8::1]/p                     -> HostNormalizado(host='2001:db8::1', es_ip=True, dominio_registrado=None)
-http://xn--n3h.com/                        -> HostNormalizado(host='xn--n3h.com', es_ip=False, dominio_registrado='xn--n3h.com')
+# Prueba de normalización de hosts
+
+Entrada                                        Host canónico                                  Dominio registrable    Resultado  Qué se comprueba
+http://EVIL.COM/x.exe                          evil.com                                       evil.com               OK         Pasar a minúsculas
+evil.com:8080                                  evil.com                                       evil.com               OK         Quitar el puerto
+user:clave@evil.com                            evil.com                                       evil.com               OK         Quitar credenciales
+evil.com.                                      evil.com                                       evil.com               OK         Quitar el punto final
+http://185.220.101.5/bin.sh                    185.220.101.5                                  None                   OK         Reconocer que es una IP
+http://[2001:db8::1]/p                         2001:db8::1                                    None                   OK         Quitar corchetes de IPv6
+münchen.de                                     xn--mnchen-3ya.de                              xn--mnchen-3ya.de      OK         Conversión de IDN a punycode
+a.b.evil.co.uk                                 a.b.evil.co.uk                                 evil.co.uk             OK         Extraer el dominio registrable
+pub-5188043a98ed4134bdbf1227691455ca.r2.dev    pub-5188043a98ed4134bdbf1227691455ca.r2.dev    r2.dev                 OK         Sufijo privado no reconocido
+http://EVIL.com:8080/x.exe                     evil.com                                       evil.com               OK         Mayúsculas y puerto en una URL
+user:pass@evil.com                             evil.com                                       evil.com               OK         Credenciales
+http://xn--n3h.com/                            xn--n3h.com                                    xn--n3h.com            OK         Dominio ya en punycode
+faß.de                                         fass.de                                        fass.de                OK         IDNA 2003: ß se convierte en ss
+
+Casos: 13 | correctos: 13 | fallos: 0

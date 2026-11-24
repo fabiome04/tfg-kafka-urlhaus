@@ -1,0 +1,35 @@
+16:51:49 [INFO] Cargando estado de indicadores...
+16:51:49 [INFO] Estado cargado: 5437 indicadores (5794 mensajes, 207 tombstones) en 0.045 s
+16:51:49 [INFO] Índices: 5437 hosts, 366 dominios, 10387 URLs
+16:51:49 [INFO] Procesando eventos (Ctrl+C para detener)...
+16:52:05 [INFO]       500 eventos |     9 alertas |      31 EPS | estado: 5437 IOCs
+16:52:10 [INFO]      3080 eventos |   103 alertas |     506 EPS | estado: 5437 IOCs
+16:52:15 [INFO]      5626 eventos |   172 alertas |     499 EPS | estado: 5437 IOCs
+16:52:20 [INFO]      8179 eventos |   258 alertas |     500 EPS | estado: 5437 IOCs
+16:52:25 [INFO]     10719 eventos |   333 alertas |     500 EPS | estado: 5437 IOCs
+16:52:31 [INFO]     13268 eventos |   406 alertas |     500 EPS | estado: 5437 IOCs
+16:52:49 [INFO] Sin eventos durante 15 s: se finaliza.
+16:52:50 [INFO] === Resultado del motor de correlación ===
+16:52:50 [INFO] Eventos procesados:     14998
+16:52:50 [INFO] Duración:               60.37 s
+16:52:50 [INFO] Rendimiento:            248 EPS
+16:52:50 [INFO] Rendimiento activo:     514 EPS (29.18 s de tráfico)
+16:52:50 [INFO] Alertas generadas:      462 (3.08 %)
+16:52:50 [INFO] Sin coincidencia:       14536
+16:52:50 [INFO] Eventos malformados:    0
+16:52:50 [INFO] 
+16:52:50 [INFO] Por nivel de correlación:
+16:52:50 [INFO]   L1 (IP destino):      192
+16:52:50 [INFO]   L2 (host/dominio):    145  [exacto: 98 | dominio: 47]
+16:52:50 [INFO]   L3 (URL exacta):      125
+16:52:50 [INFO] 
+16:52:50 [INFO] Por severidad: CRITICA=29 ALTA=125 MEDIA=131 BAJA=177
+16:52:50 [INFO] 
+16:52:50 [INFO] Latencia de correlación (µs, n=363):
+16:52:50 [INFO]   min=5  p50=81  p90=271  p95=397  p99=733  max=1439  media=126.2
+16:52:50 [INFO] Latencia de transporte (µs, n=363):
+16:52:50 [INFO]   min=5512  p50=96089  p90=187108  p95=196421  p99=205206  max=210705  media=102042.4
+16:52:50 [INFO] Latencia de extremo a extremo (µs, n=363):
+16:52:50 [INFO]   min=5542  p50=96310  p90=187180  p95=196437  p99=205267  max=210801  media=102169.1
+16:52:50 [INFO] Estadísticas guardadas en docs/resultados/motor_500eps.json
+
