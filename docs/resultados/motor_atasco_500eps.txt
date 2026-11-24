@@ -1,0 +1,29 @@
+12:11:31 [INFO] Cargando estado de indicadores...
+12:11:31 [INFO] Estado cargado: 5437 indicadores (5438 mensajes, 1 tombstones) en 0.249 s
+12:11:31 [INFO] Índices: 5437 hosts, 366 dominios, 10387 URLs
+12:11:31 [INFO] Procesando eventos (Ctrl+C para detener)...
+12:11:37 [INFO] Sin eventos durante 5 s: se finaliza.
+12:11:38 [INFO] === Resultado del motor de correlación ===
+12:11:38 [INFO] Eventos procesados:     14997
+12:11:38 [INFO] Duración:               6.12 s
+12:11:38 [INFO] Rendimiento:            2450 EPS
+12:11:38 [INFO] Rendimiento activo:     17668 EPS (0.85 s de tráfico)
+12:11:38 [INFO] Alertas generadas:      462 (3.08 %)
+12:11:38 [INFO] Sin coincidencia:       14535
+12:11:38 [INFO] Eventos malformados:    0
+12:11:38 [INFO] 
+12:11:38 [INFO] Por nivel de correlación:
+12:11:38 [INFO]   L1 (IP destino):      194
+12:11:38 [INFO]   L2 (host/dominio):    145  [exacto: 98 | dominio: 47]
+12:11:38 [INFO]   L3 (URL exacta):      123
+12:11:38 [INFO] 
+12:11:38 [INFO] Por severidad: CRITICA=36 ALTA=138 MEDIA=123 BAJA=165
+12:11:38 [INFO] 
+12:11:38 [INFO] Latencia de correlación (µs, n=462):
+12:11:38 [INFO]   min=9  p50=81  p90=203  p95=289  p99=606  max=909  media=101.0
+12:11:38 [INFO] Latencia de transporte (µs, n=462):
+12:11:38 [INFO]   min=533154515  p50=548639860  p90=559829549  p95=561382241  p99=562370782  max=562998352  media=548304895.1
+12:11:38 [INFO] Latencia de extremo a extremo (µs, n=462):
+12:11:38 [INFO]   min=533154530  p50=548639878  p90=559829760  p95=561382488  p99=562370970  max=562998524  media=548304996.6
+12:11:38 [INFO] Estadísticas guardadas en docs/resultados/motor_atasco_500eps.json
+

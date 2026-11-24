@@ -1,5 +1,4 @@
-19:08:04 [INFO] Modo offline: leyendo urlhaus_snapshot.csv
-19:08:04 [INFO] Registros parseados del feed: 16338
-19:08:05 [INFO] Hosts únicos agregados: 5323
-%3|1787512085.872|FAIL|ioc-ingestor#producer-1| [thrd:localhost:9092/1]: localhost:9092/1: Connect to ipv6#[::1]:9092 failed: Connection refused (after 1ms in state CONNECT)
-19:08:06 [INFO] Ciclo completado en 1.23 s | nuevos=0 actualizados=0 sin_cambios=5323 retirados=1 errores=0
+16:16:07 [INFO] Modo offline: leyendo urlhaus_snapshot.csv
+16:16:08 [INFO] Registros parseados del feed: 16374
+16:16:09 [INFO] Hosts únicos agregados: 5437
+16:16:10 [INFO] Ciclo completado en 3.03 s | nuevos=0 actualizados=0 sin_cambios=5437 retirados=1 errores=0

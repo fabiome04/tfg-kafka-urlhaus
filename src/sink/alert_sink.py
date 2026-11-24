@@ -68,6 +68,9 @@ CREATE TABLE IF NOT EXISTS alertas (
     bytes_in                INTEGER,
     ioc_host                TEXT,
     ioc_es_ip               INTEGER,
+    ioc_amenazas            TEXT,
+    ioc_primera_vez         TEXT,
+    ioc_reporters           TEXT,
     ioc_urls_activas        INTEGER,
     ioc_etiquetas           TEXT,
     ioc_referencia          TEXT,
@@ -86,7 +89,8 @@ CAMPOS = [
     "latencia_correlacion_us", "latencia_transporte_us", "latencia_e2e_us",
     "nivel", "criterio", "severidad", "clasificacion", "source",
     "src_ip", "dst_ip", "dst_port", "host", "url", "accion", "bytes_in",
-    "ioc_host", "ioc_es_ip", "ioc_urls_activas", "ioc_etiquetas",
+    "ioc_host", "ioc_es_ip", "ioc_amenazas", "ioc_primera_vez",
+    "ioc_reporters","ioc_urls_activas", "ioc_etiquetas",
     "ioc_referencia", "gt_malicioso", "gt_nivel_esperado",
 ]
 
@@ -128,6 +132,8 @@ def aplanar(alerta: dict) -> tuple:
         alerta.get("dst_port"), alerta.get("host"), alerta.get("url"),
         alerta.get("action"), alerta.get("bytes_in"),
         ioc.get("host"), 1 if ioc.get("es_ip") else 0,
+        ",".join(ioc.get("amenazas", [])), ioc.get("primera_vez"),
+        ",".join(ioc.get("reporters", [])),
         ioc.get("urls_activas"), ",".join(ioc.get("etiquetas", [])),
         ioc.get("referencia"),
         1 if gt.get("malicioso") else 0, gt.get("nivel_esperado"),

@@ -165,6 +165,7 @@ def agregar_por_host(registros: list[dict]) -> dict[str, dict]:
             "ultima_vez": None,
             "activos": 0,
             "total_urls": 0,
+            "reporters": set(),
         }
     )
 
@@ -195,6 +196,10 @@ def agregar_por_host(registros: list[dict]) -> dict[str, dict]:
                 t.strip() for t in etiquetas.split(",")
                 if t.strip() and t.strip().lower() != "none"
             )
+
+        reporter = (registro.get("reporter") or "").strip()
+        if reporter and reporter.lower() != "none":
+            entrada["reporters"].add(reporter)
 
         if (registro.get("url_status") or "").strip().lower() == "online":
             entrada["activos"] += 1
@@ -228,6 +233,7 @@ def agregar_por_host(registros: list[dict]) -> dict[str, dict]:
             "primera_vez": datos["primera_vez"],
             "ultima_vez": datos["ultima_vez"],
             "referencia": datos.get("referencia", ""),
+            "reporters": sorted(datos["reporters"])[:3],
             "fuente": "urlhaus",
         }
 
@@ -276,7 +282,8 @@ def _callback_entrega(err, msg):
 
 
 def publicar(productor: Producer, indicadores: dict[str, dict],
-             estado: dict[str, str], dry_run: bool) -> dict[str, int]:
+             estado: dict[str, str], dry_run: bool
+             ) -> tuple[dict[str, int], dict[str, str]]:
     """Publica altas, modificaciones y tombstones. Devuelve estadísticas."""
     stats = {"nuevos": 0, "actualizados": 0, "sin_cambios": 0, "retirados": 0}
     ahora = datetime.now(timezone.utc).isoformat()
@@ -341,8 +348,11 @@ def ejecutar_ciclo(productor: Producer, args) -> None:
     estado = cargar_estado()
     stats, nuevo_estado = publicar(productor, indicadores, estado, args.dry_run)
 
-    if not args.dry_run:
+    if not args.dry_run and _errores_entrega == 0:
         guardar_estado(nuevo_estado)
+    elif not args.dry_run:
+        log.error("Estado local NO actualizado por errores de entrega; "
+                  "el próximo ciclo reintentará las publicaciones pendientes.")
 
     duracion = time.monotonic() - inicio
     log.info(

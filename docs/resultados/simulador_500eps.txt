@@ -1,21 +1,21 @@
-16:11:05 [INFO] Identificador de ejecución: 0826161105
-16:11:05 [INFO] Semilla aleatoria: 42
-16:11:05 [INFO] Cargando indicadores desde el topic 'iocs'...
-16:11:05 [INFO] Estado cargado: 5437 hosts (4946 IP, 491 dominio) en 0.047 s
-16:11:05 [WARNING] Dominios descartados por figurar como IOC: google.com, www.google.com, github.com, raw.githubusercontent.com, dropbox.com
-16:11:05 [INFO] Generando 500 EPS durante 30 s (maliciosos: 3.0 %)...
-16:11:35 [INFO] === Resultado de la simulación ===
-16:11:35 [INFO] Identificador de ejecución: 0826161105
-16:11:35 [INFO] Semilla:              42
-16:11:35 [INFO] Eventos generados:    14999
-16:11:35 [INFO] Duración real:        30.01 s
-16:11:35 [INFO] Tasa efectiva:        499.9 EPS (objetivo: 500)
-16:11:35 [INFO] Benignos:             14537
-16:11:35 [INFO] Maliciosos L1 (IP):   192
-16:11:35 [INFO] Maliciosos L2 (host): 145
-16:11:35 [INFO] Maliciosos L3 (URL):  125
-16:11:35 [INFO] Total maliciosos:     462 (3.08 %)
-16:11:35 [INFO] Errores de entrega:   0
-16:11:35 [INFO] Tiempo de generación:  30.00 s (499.9 EPS)
-16:11:35 [INFO] Tiempo de drenaje:     0.00 s
+16:16:35 [INFO] Identificador de ejecución: 0831161635
+16:16:35 [INFO] Semilla aleatoria: 42
+16:16:35 [INFO] Cargando indicadores desde el topic 'iocs'...
+16:16:35 [INFO] Estado cargado: 5437 hosts (4946 IP, 491 dominio) en 0.353 s
+16:16:36 [WARNING] Dominios descartados por figurar como IOC: google.com, www.google.com, github.com, raw.githubusercontent.com, dropbox.com
+16:16:36 [INFO] Generando 500 EPS durante 30 s (maliciosos: 3.0 %)...
+16:17:06 [INFO] === Resultado de la simulación ===
+16:17:06 [INFO] Identificador de ejecución: 0831161635
+16:17:06 [INFO] Semilla:              42
+16:17:06 [INFO] Eventos generados:    14999
+16:17:06 [INFO] Duración real:        30.01 s
+16:17:06 [INFO] Tasa efectiva:        499.8 EPS (objetivo: 500)
+16:17:06 [INFO] Benignos:             14537
+16:17:06 [INFO] Maliciosos L1 (IP):   194
+16:17:06 [INFO] Maliciosos L2 (host): 145
+16:17:06 [INFO] Maliciosos L3 (URL):  123
+16:17:06 [INFO] Total maliciosos:     462 (3.08 %)
+16:17:06 [INFO] Errores de entrega:   0
+16:17:06 [INFO] Tiempo de generación:  30.01 s (499.9 EPS)
+16:17:06 [INFO] Tiempo de drenaje:     0.00 s
 

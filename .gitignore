@@ -1,8 +1,16 @@
+# Secretos y entornos locales
 config/.env
 venv/
 __pycache__/
 *.pyc
-data/
 *.log
-docs/resultados/*.csv
+
+# Datos internos del broker
 docker/kafka-data/
+
+# Datos de trabajo: solo se versionan las bases de alertas que sirven de evidencia.
+# La instantánea del feed no se redistribuye (véase el Anexo A de la memoria).
+data/*
+!data/alertas.db
+!data/alertas_backup.db
+docs/resultados/*.csv

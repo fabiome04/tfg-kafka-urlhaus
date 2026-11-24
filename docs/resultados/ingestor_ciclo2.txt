@@ -1,4 +1,4 @@
-19:07:37 [INFO] Modo offline: leyendo urlhaus_snapshot.csv
-19:07:37 [INFO] Registros parseados del feed: 16338
-19:07:38 [INFO] Hosts únicos agregados: 5323
-19:07:38 [INFO] Ciclo completado en 0.58 s | nuevos=0 actualizados=0 sin_cambios=5323 retirados=0 errores=0
+16:16:04 [INFO] Modo offline: leyendo urlhaus_snapshot.csv
+16:16:05 [INFO] Registros parseados del feed: 16374
+16:16:06 [INFO] Hosts únicos agregados: 5437
+16:16:06 [INFO] Ciclo completado en 2.10 s | nuevos=0 actualizados=0 sin_cambios=5437 retirados=0 errores=0

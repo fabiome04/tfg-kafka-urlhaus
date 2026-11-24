@@ -1,0 +1,1 @@
+n=8  media=0.286 s  desv=0.069 s  rango=0.180-0.360 s

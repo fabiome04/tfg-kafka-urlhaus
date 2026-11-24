@@ -1,6 +1,6 @@
 # Perfil del conjunto de indicadores de compromiso
 
-_Generado el 2026-08-25 20:18:39_
+_Generado el 2026-08-31 16:16:11_
 
 
 ## Resumen general
@@ -37,15 +37,15 @@ _Generado el 2026-08-25 20:18:39_
 | `.net` | 21 |
 | `.org` | 19 |
 | `.xyz` | 9 |
+| `.lol` | 7 |
 | `.co` | 7 |
 | `.shop` | 7 |
-| `.lol` | 7 |
-| `.za` | 6 |
-| `.vu` | 6 |
 | `.top` | 6 |
+| `.vu` | 6 |
+| `.za` | 6 |
 | `.blog` | 6 |
 | `.site` | 5 |
-| `.click` | 5 |
+| `.br` | 5 |
 
 ## Familias de malware más etiquetadas
 

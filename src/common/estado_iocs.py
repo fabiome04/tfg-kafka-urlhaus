@@ -37,6 +37,7 @@ class EstadoIocs:
     mensajes_leidos: int = 0
     tombstones: int = 0
     segundos_carga: float = 0.0
+    offset_final: int = 0  # primer offset no consumido; punto de reanudación
 
     def __len__(self) -> int:
         return len(self.por_host)
@@ -124,15 +125,15 @@ def cargar_estado_iocs(bootstrap: str, topic: str,
             continue
 
         estado.mensajes_leidos += 1
-        clave = mensaje.key().decode("utf-8") if mensaje.key() else None
-        if clave is None:
-            continue
+        estado.offset_final = mensaje.offset() + 1
 
-        if mensaje.value() is None:
-            estado.por_host.pop(clave, None)
-            estado.tombstones += 1
-        else:
-            estado.por_host[clave] = json.loads(mensaje.value())
+        clave = mensaje.key().decode("utf-8") if mensaje.key() else None
+        if clave is not None:
+            if mensaje.value() is None:
+                estado.por_host.pop(clave, None)
+                estado.tombstones += 1
+            else:
+                estado.por_host[clave] = json.loads(mensaje.value())
 
         if mensaje.offset() >= ultimo_offset - 1:
             break
@@ -176,11 +177,10 @@ class SeguidorIocs:
     def iniciar_seguimiento(self) -> None:
         """Arranca el hilo que incorpora actualizaciones posteriores."""
         self._consumidor = _crear_consumidor(self.bootstrap)
-        particion = TopicPartition(self.topic, 0, 0)
-        # Se reanuda desde el final: la carga inicial ya cubrió el histórico.
-        _, ultimo = self._consumidor.get_watermark_offsets(
-            TopicPartition(self.topic, 0), timeout=10)
-        particion.offset = ultimo
+        # Se reanuda en el offset exacto donde terminó la carga inicial, no en
+        # el watermark actual: los mensajes publicados durante la carga se
+        # perderían hasta el siguiente ciclo del ingestor.
+        particion = TopicPartition(self.topic, 0, self.estado.offset_final)
         self._consumidor.assign([particion])
 
         self._hilo = threading.Thread(target=self._bucle, daemon=True,

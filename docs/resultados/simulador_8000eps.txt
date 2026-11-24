@@ -1,18 +1,21 @@
-16:39:53 [INFO] Semilla aleatoria: 42
-16:39:53 [INFO] Cargando indicadores desde el topic 'iocs'...
-16:39:53 [INFO] Estado cargado: 5323 hosts (4874 IP, 449 dominio) en 0.359 s
-16:39:53 [INFO] Generando 8000 EPS durante 20 s (maliciosos: 3.0 %)...
-16:40:13 [INFO] === Resultado de la simulación ===
-16:40:13 [INFO] Semilla:              42
-16:40:13 [INFO] Eventos generados:    159897
-16:40:13 [INFO] Duración real:        20.01 s
-16:40:13 [INFO] Tasa efectiva:        7990.9 EPS (objetivo: 8000)
-16:40:13 [INFO] Benignos:             155069
-16:40:13 [INFO] Maliciosos L1 (IP):   1960
-16:40:13 [INFO] Maliciosos L2 (host): 1422
-16:40:13 [INFO] Maliciosos L3 (URL):  1446
-16:40:13 [INFO] Total maliciosos:     4828 (3.02 %)
-16:40:13 [INFO] Errores de entrega:   0
-16:40:13 [INFO] Tiempo de generación:  20.01 s (7991.9 EPS)
-16:40:13 [INFO] Tiempo de drenaje:     0.00 s
+16:20:02 [INFO] Identificador de ejecución: 0831162002
+16:20:02 [INFO] Semilla aleatoria: 42
+16:20:02 [INFO] Cargando indicadores desde el topic 'iocs'...
+16:20:02 [INFO] Estado cargado: 5437 hosts (4946 IP, 491 dominio) en 0.223 s
+16:20:03 [WARNING] Dominios descartados por figurar como IOC: google.com, www.google.com, github.com, raw.githubusercontent.com, dropbox.com
+16:20:03 [INFO] Generando 8000 EPS durante 30 s (maliciosos: 3.0 %)...
+16:20:38 [INFO] === Resultado de la simulación ===
+16:20:38 [INFO] Identificador de ejecución: 0831162002
+16:20:38 [INFO] Semilla:              42
+16:20:38 [INFO] Eventos generados:    239951
+16:20:38 [INFO] Duración real:        35.47 s
+16:20:38 [INFO] Tasa efectiva:        6764.0 EPS (objetivo: 8000)
+16:20:38 [INFO] Benignos:             232738
+16:20:38 [INFO] Maliciosos L1 (IP):   2953
+16:20:38 [INFO] Maliciosos L2 (host): 2113
+16:20:38 [INFO] Maliciosos L3 (URL):  2147
+16:20:38 [INFO] Total maliciosos:     7213 (3.01 %)
+16:20:38 [INFO] Errores de entrega:   0
+16:20:38 [INFO] Tiempo de generación:  30.07 s (7978.9 EPS)
+16:20:38 [INFO] Tiempo de drenaje:     5.40 s
 

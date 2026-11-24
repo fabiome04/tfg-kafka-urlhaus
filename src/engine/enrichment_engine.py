@@ -138,11 +138,9 @@ def calcular_severidad(indicador: dict, nivel: str, evento: dict) -> tuple[int, 
     resolución que aplicó el dispositivo de red.
     """
     puntuacion = SEVERIDAD_BASE.get(nivel, 40)
-
-
-  
-
-    # Infraestructura con recursos activos: amenaza vigente, no histórica.
+   # Infraestructura con recursos activos: amenaza vigente, no histórica.
+    # La penalización simétrica de -15 se justifica en el apartado 6.6.3:
+    # el 89,8 % de los indicadores carece de URLs activas.
     if indicador.get("urls_activas", 0) > 0:
         puntuacion += 20
     else:
@@ -197,9 +195,12 @@ def construir_alerta(evento: dict, indicador: dict, nivel: str,
             "host": indicador.get("host"),
             "es_ip": indicador.get("es_ip"),
             "dominio_registrado": indicador.get("dominio_registrado"),
+            "amenazas": indicador.get("amenazas", []),
             "total_urls": indicador.get("total_urls"),
             "urls_activas": indicador.get("urls_activas"),
+            "primera_vez": indicador.get("primera_vez"),
             "etiquetas": indicador.get("etiquetas", [])[:8],
+            "reporters": indicador.get("reporters", []),
             "referencia": indicador.get("referencia"),
             "fuente": indicador.get("fuente"),
         },
@@ -241,15 +242,12 @@ def ejecutar(consumidor: Consumer, productor: Producer,
     }
 
     inicio = time.perf_counter()
-    inicio_muestreo = inicio + args.calentamiento
+
     fin = inicio + args.duracion if args.duracion else None
     ultimo_informe = inicio
     eventos_previos = 0
     ultimo_evento = inicio
 
-    # Control de la ventana temporal activa de procesamiento
-    ts_primer_evento = None
-    ts_ultimo_evento = None
 
     log.info("Procesando eventos (Ctrl+C para detener)...")
 
@@ -282,9 +280,6 @@ def ejecutar(consumidor: Consumer, productor: Producer,
 
             # Marca temporal del período de tráfico activo
             ahora_perf = time.perf_counter()
-            if ts_primer_evento is None:
-                ts_primer_evento = ahora_perf
-            ts_ultimo_evento = ahora_perf
 
             stats["eventos"] += 1
 
@@ -332,23 +327,20 @@ def ejecutar(consumidor: Consumer, productor: Producer,
 
     productor.flush(30)
     duracion_total = time.perf_counter() - inicio
-    duracion_activa = (ts_ultimo_evento - ts_primer_evento) if (ts_primer_evento and ts_ultimo_evento) else duracion_total
+    # Ventana de tráfico efectivo: excluye la espera previa al primer evento.
+    segundos_activos = (max(ultimo_evento - primer_evento, 1e-9)
+                        if primer_evento else 0.0)
 
     stats["segundos"] = duracion_total
-    stats["segundos_activo"] = duracion_activa
+    stats["segundos_activos"] = segundos_activos
     stats["eps"] = stats["eventos"] / max(duracion_total, 1e-9)
-    stats["eps_activo"] = stats["eventos"] / max(duracion_activa, 1e-9)
+    stats["eps_activo"] = (stats["eventos"] / segundos_activos
+                           if segundos_activos else 0.0)
     stats["errores_entrega"] = _errores_entrega
     stats["actualizaciones_ioc"] = seguidor.actualizaciones
     stats["latencia_correlacion_us"] = _percentiles(lat_corr)
     stats["latencia_transporte_us"] = _percentiles(lat_trans)
     stats["latencia_e2e_us"] = _percentiles(lat_e2e)
-    if primer_evento:
-        stats["segundos_activos"] = max(ultimo_evento - primer_evento, 1e-9)
-        stats["eps_activo"] = stats["eventos"] / stats["segundos_activos"]
-    else:
-        stats["segundos_activos"] = 0
-        stats["eps_activo"] = 0
 
     return stats
 

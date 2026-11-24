@@ -67,7 +67,7 @@ def normalizar_host(valor: str | None) -> HostNormalizado | None:
         texto = "//" + texto
 
     try:
-        partes = urlsplit(texto if texto.startswith("//") else texto)
+        partes = urlsplit(texto)
         host_bruto = partes.hostname  # urlsplit ya descarta credenciales y puerto
     except ValueError:
         return None
